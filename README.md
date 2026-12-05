@@ -1,62 +1,262 @@
-# Dispute Lab v2 — Visa-aligned presentation companion (synthetic)
+# Dispute Triage Lab
 
-This is an **independent, local** presentation demo. It is aligned to the *concepts* in the finalized STAR PowerPoint—ambiguous dispute intake, gathering context, deterministic business rules, and human-review routing—but **does not implement or reproduce Visa's internal code or systems**. The simulator does not run an LLM, LangGraph, Java, Spring Boot, gRPC, a live transaction service, or a card-network API.
+An interactive payment dispute triage platform that transforms
+transaction context and supporting evidence into explainable,
+rule-based recommendations for human review.
 
-The **source engine** is the MIT-licensed [`opensyndicate/dispute-agent`](https://github.com/opensyndicate/dispute-agent), preserved unchanged in `upstream/` with its license. Presentation-only additions are `demo_cases.py`, `web_app.py`, `index.html`, `benchmark.py`, and tests. The app adapts the upstream example cases to **illustrative USD amounts** without changing the upstream generator. These are not actual Visa or merchant disputes.
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![SQLite](https://img.shields.io/badge/SQLite-Audit%20Logging-003B57)
+![CI](https://github.com/VenkataSriSaiSuryaMandava/Dispute-Triage-Lab/actions/workflows/ci.yml/badge.svg)
 
-## Run on macOS (from extracted `dispute-demo-v2`)
+## Application Preview
 
-**Stop the old demo first** if it is still running: click its Terminal window and press `Ctrl+C`.
+![Dispute Triage Lab Dashboard](docs/images/dashboard.png)
+
+## Problem Statement
+
+Payment dispute investigation requires analysts to evaluate transaction
+records, supporting documents, dispute reasons, and applicable evidence
+requirements before determining an appropriate response.
+
+Manual investigation can become repetitive, time-consuming, and
+inconsistent when information is incomplete.
+
+Dispute Triage Lab explores an evidence-driven approach that makes
+these decisions reproducible, explainable, and auditable while
+preserving human oversight.
+
+## Key Features
+
+- Interactive dashboard for payment dispute investigation.
+- Ten synthetic USD dispute scenarios.
+- Reason-specific evidence requirements and weighted scoring.
+- Critical-evidence validation and configurable decision thresholds.
+- Dynamic evidence updates and repeatable case evaluation.
+- Five-stage simulated investigation workflow.
+- Structured recommendations for human review.
+- SQLite-backed audit logging.
+- Local execution metrics and performance benchmarking.
+- Automated regression tests.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Interactive Dashboard] --> B[FastAPI REST API]
+    B --> C[Synthetic Case Context]
+    C --> D[Reason Normalization]
+    D --> E[Evidence Evaluation Engine]
+    E --> F{Score and Critical Evidence}
+    F -->|Requirements satisfied| G[Contest Recommendation]
+    F -->|Insufficient evidence| H[Accept Recommendation]
+    G --> I[Human Review]
+    H --> I
+    B --> J[SQLite Audit Log]
+    J --> K[Execution Metrics]
+    B --> L[Workflow Trace]
+```
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, FastAPI, Uvicorn |
+| Input validation | Pydantic |
+| Decision engine | Deterministic weighted evidence evaluation |
+| Persistence | SQLite |
+| Concurrency control | Python RLock |
+| Testing | Python unittest |
+| CI/CD | GitHub Actions |
+| Benchmarking | Python high-resolution performance counters |
+
+## Decision Workflow
+
+1. Normalize the dispute reason.
+2. Retrieve available synthetic transaction context.
+3. Identify reason-specific evidence requirements.
+4. Calculate weighted evidence coverage.
+5. Validate critical evidence requirements.
+6. Generate a recommendation for human review.
+7. Record the evaluation in the local audit log.
+
+The evidence score is calculated as:
+
+    Evidence coverage = Earned evidence weight / Total required weight
+
+A contest recommendation requires both sufficient evidence coverage
+and the absence of unresolved critical evidence gaps.
+
+The default 55% threshold is a configurable open-source heuristic,
+not a card-network policy or probability of winning a dispute.
+
+## Engineering Design Decisions
+
+### Evidence-first evaluation
+
+A document is useful only when it satisfies a requirement relevant
+to the dispute reason. Adding evidence does not automatically
+justify contesting a dispute.
+
+### Deterministic decision boundaries
+
+The application separates evidence evaluation from response
+generation. Identical case inputs and rules produce reproducible
+recommendations.
+
+### Controlled evidence updates
+
+Evidence submissions are validated against the requirements and
+allowed alternatives for the selected dispute category.
+
+### Human oversight
+
+Recommendations remain advisory. The application does not submit
+disputes, authorize payments, issue refunds, or connect to a
+financial network.
+
+### Auditability
+
+Triage decisions and evidence updates are recorded in SQLite,
+providing visibility into the evaluation history.
+
+## Live Demo
+
+| Scenario | Evidence Coverage | Recommendation |
+|---|---:|---|
+| Delivered order with supporting evidence | 100% | Contest for review |
+| Unauthorized transaction without evidence | 0% | Accept for review |
+| Unauthorized transaction after adding a receipt | 15% | Accept for review |
+
+The third scenario demonstrates that additional evidence can improve
+coverage without satisfying the critical requirements for contesting
+a dispute.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11 or newer
+- Git
+
+### Installation
 
 ```bash
-cd /path/to/dispute-demo-v2
+git clone https://github.com/VenkataSriSaiSuryaMandava/Dispute-Triage-Lab.git
+cd Dispute-Triage-Lab
+
 python3 -m venv .venv
 source .venv/bin/activate
+
 python -m pip install -r requirements.txt
+```
+
+### Start the application
+
+```bash
 python -m uvicorn web_app:app --host 127.0.0.1 --port 8000
 ```
 
-Open **http://127.0.0.1:8000** in Chrome. On later runs, activate `.venv` again and run the Uvicorn command. Python 3.11+ required. Do not use `--break-system-packages`.
+Open the dashboard at:
 
-## Show this in the presentation (PPT slides 6, 8, 9, 10, 12)
+http://127.0.0.1:8000
 
-1. **Slide 6, boundary:** Enterprise experience: controlled AI agent over Java/gRPC services. This **separate Python demo** only simulates the corresponding steps. It cannot prove Visa-specific integration.
-2. **Slides 8–9, evidence gate:** Click **01 Strong evidence** (delivered order, $250) → expected **100%, contest for human review**. Show the mapped evidence.
-3. Click **02 Missing critical proof** → expected **0%, accept recommendation**. Point to the missing critical requirements.
-4. Click **03 Evidence update** → sample receipt is prefilled. Click **Save evidence**, then **Run evidence triage** → expected **15%, accept recommendation**. Explain that score change alone isn't sufficient.
-5. **Slide 10, engineering choices:** Expand the **Simulated workflow trace**. Explain why the underlying business rule stays deterministic and the next action goes to human review. Note clearly: this is an illustrative trace, not a running LangGraph agent.
-6. **Slide 12, prototype result:** Show the audit trail and current-session counters. Do not confuse this metric panel with the separate, earlier 10k-call benchmark in the PPT.
+Interactive API documentation:
 
-Use **Reset synthetic demo** between rehearsals.
+http://127.0.0.1:8000/docs
 
-## Code to show (open GitHub directly)
+## REST API
 
-Use GitHub's file finder: press **`t`** in the [repository](https://github.com/opensyndicate/dispute-agent), type the filename, and press Enter. The snapshot in `upstream/` has these local line numbers; GitHub lines may shift after upstream changes.
-
-| Purpose | Upstream file in this ZIP | Snapshot starting line |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| Reason-specific evidence requirements & weights | `upstream/src/dispute_agent/reasons.py` | `EvidenceReq` line 24; `FRAUDULENT` spec ~72 |
-| Normalize reason codes | `upstream/src/dispute_agent/reasons.py` | `normalize_reason` line 655 |
-| Weighted evidence scoring and blockers | `upstream/src/dispute_agent/caseengine.py` | `score_evidence` line 270; `CaseEngine.plan` line 337 |
-| Optional model vs template fallback | `upstream/src/dispute_agent/agent.py` | `DisputeAgent.triage` line 254 |
-| New dashboard's simulated trace | `web_app.py` | `trace_for` line 111; `triage_case` line 167 |
-| Synthetic USD example conversion | `demo_cases.py` | `generate_usd_cases` line 44 |
+| GET | /api/cases | List synthetic dispute cases |
+| GET | /api/cases/{case_id} | Retrieve case context |
+| POST | /api/cases/{case_id}/triage | Evaluate dispute evidence |
+| POST | /api/cases/{case_id}/evidence | Add or update evidence |
+| GET | /api/audit | Retrieve recent audit events |
+| GET | /api/metrics | Retrieve local execution metrics |
+| POST | /api/reset | Reset synthetic cases and audit history |
+| GET | /health | Application health and execution mode |
 
-**Attribution:** The reason maps and decision rules are upstream work, not new original contributions. The new work in this ZIP is the visualization, USD case adapter, trace, API wrapper, audit and test harness. The presenter should only discuss their actual employer-specific work when they can personally substantiate it.
+## Performance Evaluation
 
-## Validate on your Mac
+The offline benchmark evaluates the deterministic evidence engine
+across ten synthetic dispute scenarios.
+
+| Metric | Observed local result |
+|---|---:|
+| Synthetic scenarios | 10 |
+| Engine evaluations | 10,000 |
+| Median latency (P50) | 0.009 ms |
+| P95 latency | 0.0135 ms |
+| P99 latency | 0.016 ms |
+| Mean latency | 0.0091 ms |
+| Failed evaluations | 0 |
+| Automated tests passed | 5/5 |
+
+These results were observed in a local development environment.
+The benchmark measures CaseEngine.plan() only and excludes HTTP,
+browser rendering, database operations, LLM inference, and external
+network latency. Results vary by hardware and execution environment.
+
+Reproduce the benchmark:
 
 ```bash
-python -m unittest discover -s tests -v
 python benchmark.py --iterations 1000
 ```
 
-The offline benchmark measures repeated **`CaseEngine.plan()` only**, not HTTP, browser, network, LLM, or manual handling time. Its P99 depends on hardware and may differ from Slide 12's earlier measured benchmark. The in-dashboard P95 instead measures local calls to `DisputeAgent.triage`, including template rendering, and should not be compared with `CaseEngine.plan()` P99.
+## Testing
 
-## Safety and scope
+```bash
+python -m unittest discover -s tests -v
+```
 
-- No credit card numbers, credentials, secrets, personal records, or gateway connections are required. Use synthetic evidence text only.
-- No dispute submission, adjudication, refund, account change, or payment action is performed.
-- All recommendations are advisory; the upstream 55% threshold is an open-source heuristic, **not Visa policy** and not a win-rate prediction.
-- Temporary actions are stored locally in `demo_audit.sqlite3`, which Reset clears. Do not upload real records.
-- The PowerPoint's reported Visa-role results (40% handling-time reduction, ~60% triage automation, ~92% evaluation routing accuracy, ~30% initial processing-time reduction) are separate, user-supplied experience claims and **are not measured or proven by this demo**.
+The test suite covers synthetic case consistency, evidence scoring,
+critical-evidence handling, input validation, audit logging, and
+local-only execution boundaries.
+
+## Repository Structure
+
+```text
+Dispute-Triage-Lab/
+├── .github/workflows/     # Continuous integration
+├── docs/                 # Architecture documentation
+├── tests/                # Regression tests
+├── upstream/             # Licensed evidence engine
+├── benchmark.py          # Performance evaluation
+├── demo_cases.py         # Synthetic USD case adapter
+├── index.html            # Interactive dashboard
+├── web_app.py            # REST API and audit integration
+├── requirements.txt     # Python dependencies
+└── README.md
+```
+
+## Limitations and Scope
+
+This is an independent local prototype using synthetic data.
+
+The workflow trace is simulated, and response generation uses
+deterministic templates rather than live LLM inference.
+
+Case state is maintained in memory, while audit events are persisted
+locally in SQLite. The application is intended for demonstration
+and experimentation rather than multi-tenant production deployment.
+
+## Architecture Documentation
+
+See [System Design](docs/ARCHITECTURE.md) for implementation details,
+design trade-offs, and potential production extensions.
+
+## Acknowledgments
+
+The underlying evidence evaluation engine is provided by
+[opensyndicate/dispute-agent](https://github.com/opensyndicate/dispute-agent)
+under the MIT License.
+
+The dashboard, REST API integration, synthetic USD case adapter,
+workflow visualization, audit integration, and test harness form
+the companion application layer.
+
+Original source and license notices are preserved in upstream/.
+

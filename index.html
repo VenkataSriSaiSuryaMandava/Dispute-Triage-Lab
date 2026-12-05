@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Dispute Lab · AI-Assisted Triage Concepts (Synthetic)</title>
+  <style>
+    :root{--ink:#102238;--navy:#071b2c;--dark:#09283b;--cyan:#37d9d1;--blue:#2a6fb8;--paper:#f4f7f8;--line:#dae5e8;--muted:#637889;--green:#0b806c;--red:#c35453;--warm:#af7828;--rad:15px}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);min-width:330px}
+    button,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}a{color:inherit}
+    .shell{max-width:1496px;margin:0 auto;padding:0 30px}
+    .top{background:var(--navy);color:#f5ffff;border-bottom:1px solid #1f4755}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:-.6px}
+    .brand-icon{width:35px;height:35px;background:#123f4c;border:1px solid #267d82;border-radius:9px;display:grid;place-items:center;color:var(--cyan);font-weight:900}
+    .top-right{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:1.4px;font-weight:800;color:#aac4cd}
+    .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:7px;box-shadow:0 0 0 4px #113f42}
+    .hero{background:radial-gradient(circle at 75% 20%,#134353 0%,#092a3d 29%,#071b2c 66%);color:white;padding:38px 0 36px}
+    .eyebrow{font-size:11px;font-weight:900;letter-spacing:2.1px;color:var(--cyan);text-transform:uppercase}
+    h1{font-size:clamp(27px,3.3vw,43px);max-width:760px;line-height:1.13;letter-spacing:-1.45px;margin:11px 0 10px;font-weight:780}
+    .lede{max-width:770px;color:#bbcfda;font-size:14px;margin:0;line-height:1.7}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.chip{border:1px solid #2c5460;border-radius:24px;padding:6px 11px;color:#cde6e9;font-size:10px;font-weight:800;letter-spacing:.6px}
+    .workspace{padding-top:24px;padding-bottom:52px}
+    .notice{border:1px solid #bad8d7;border-left:4px solid #1b9a94;background:#eff9f7;border-radius:10px;padding:12px 15px;margin-bottom:19px;color:#2a5358;font-size:12px;display:flex;gap:10px;align-items:flex-start}
+    .notice b{color:#173f46}
+    .section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.section-top h2{font-size:15px;letter-spacing:-.2px;margin:0}
+    .section-top small{font-size:11px;color:var(--muted)}
+    .guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:22px}
+    .guide button{text-align:left;background:white;border:1px solid var(--line);border-radius:12px;min-height:89px;padding:13px 14px;display:flex;gap:12px;transition:.15s;box-shadow:0 3px 12px #0e314208}
+    .guide button:hover{border-color:#65aaa9;transform:translateY(-1px)}.guide .num{flex:0 0 29px;width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#e3f6f4;color:#147a73;font-size:13px;font-weight:900}
+    .guide strong{display:block;font-size:13px;margin-bottom:3px}.guide small{color:var(--muted);font-size:11px;line-height:1.45}
+    .main-grid{display:grid;grid-template-columns:250px minmax(300px,1fr) minmax(375px,1.18fr);gap:15px;align-items:start}
+    .panel{background:white;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;box-shadow:0 7px 25px #173d480a}
+    .panel-hd{padding:16px 17px;border-bottom:1px solid #e6edef;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .panel-hd strong{font-size:14px;letter-spacing:-.15px}.panel-bd{padding:16px 17px}.smallcap{text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:850;font-size:10px}
+    .count{font-size:10px;font-weight:800;background:#eaf5f5;border-radius:15px;padding:4px 8px;color:#257971}
+    .scenario{width:100%;display:block;text-align:left;background:white;border:0;border-bottom:1px solid #edf0f1;border-left:3px solid transparent;padding:12px 14px;transition:.12s}
+    .scenario:hover{background:#f6fbfc}.scenario.active{background:#eafaF8;border-left-color:#159c91}
+    .scenario strong{display:block;font-size:12px;margin:0 0 3px}.scenario small{display:block;color:var(--muted);line-height:1.3;font-size:10.5px}
+    .sc-tag{display:inline-block;margin-top:7px;color:#15877c;background:#d7f4ef;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;letter-spacing:.5px}
+    .hero-case{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:17px}
+    .case-title{font-size:20px;letter-spacing:-.55px;line-height:1.2;font-weight:800;margin:5px 0}.amount{font-size:29px;font-weight:820;letter-spacing:-.8px;color:var(--ink);white-space:nowrap}
+    .mini{font-size:11px;color:var(--muted)}
+    .data-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}.datum{border-top:1px solid #e5ecef;padding-top:9px;min-width:0}.datum b{display:block;font-size:12px;overflow-wrap:anywhere;margin-top:4px;font-weight:750}
+    .claim{background:#f4f8fa;border:1px solid #e8eff0;padding:11px 13px;border-radius:9px;font-size:12px;margin:13px 0 16px}
+    .subline{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:19px;margin-bottom:6px;font-size:11px;font-weight:800}
+    .evitem{display:flex;gap:8px;align-items:center;border-bottom:1px dotted #e2e9eb;padding:7px 0;font-size:11.4px}.tick{color:var(--green);font-weight:900}
+    .context-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+    .context{background:#f7fafb;border:1px solid #e5eef0;border-radius:8px;padding:9px}
+    .context b{display:block;margin-top:3px;font-size:11px}.context .state{font-size:10px;color:var(--green);font-weight:800}
+    .context .state.warn{color:var(--warm)}
+    .btn{appearance:none;border:0;border-radius:9px;font-weight:800;font-size:12px;padding:12px 13px;background:#087d79;color:#fff;display:inline-flex;justify-content:center;align-items:center;gap:9px}
+    .btn:hover{filter:brightness(.94)}.btn.full{width:100%}.btn.alt{background:#ebf3f6;color:#285367}.btn.bordered{border:1px solid #c8d9e0;background:white;color:#345565}
+    .kicker{color:var(--muted);font-size:11px}.score-shell{display:grid;grid-template-columns:105px 1fr;gap:17px;align-items:center;padding:16px 0;border-top:1px solid #e7eeee;border-bottom:1px solid #e7eeee}
+    .score-val{font-size:42px;letter-spacing:-2px;font-weight:850;line-height:1}.score-note{font-size:11px;color:var(--muted);margin-top:7px}.bar{height:8px;background:#e7eff2;border-radius:10px;overflow:hidden;margin-top:9px}.bar>div{height:100%;background:linear-gradient(90deg,#0fae9f,#3bdbce);width:0%;border-radius:10px}
+    .result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;margin-bottom:13px}
+    .decision-pill{border-radius:20px;padding:6px 10px;font-size:10px;font-weight:850;letter-spacing:.45px;background:#e4f6ef;color:#087751}
+    .decision-pill.danger{background:#fff0ec;color:#a24644}.gapitem{border:1px solid #e2e8eb;border-radius:8px;padding:10px;margin-top:7px}
+    .gapitem.critical{background:#fff8f6;border-color:#f2ded9}.gapitem b{font-size:11px}.gapitem small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.criticalTag{font-size:9px;font-weight:850;border-radius:5px;padding:2px 6px;background:#ffe2dc;color:#a23c36}
+    .trace-item{display:grid;grid-template-columns:27px 1fr;gap:9px;padding:10px 0;border-bottom:1px solid #edf1f2}
+    .trace-num{display:grid;place-items:center;width:25px;height:25px;background:#e5f5f3;border-radius:8px;font-size:10px;font-weight:850;color:#197b75}
+    .trace-item b{display:block;font-size:11.5px}.trace-item small{display:block;color:var(--muted);font-size:10.5px;line-height:1.45;margin-top:3px}
+    .muted{color:var(--muted)} .detail{font-size:11.5px;color:#415e6a}
+    .result-empty{background:#f4f8fa;border:1px dashed #bdd7dc;border-radius:10px;padding:23px 14px;text-align:center;color:#56737f;font-size:12px;line-height:1.7}
+    .subhead{font-size:12px;font-weight:800;margin:17px 0 7px}.field{width:100%;border:1px solid #ccdce2;border-radius:8px;padding:10px 11px;color:#263c4d;background:#fff;font-size:12px}
+    textarea.field{resize:vertical;min-height:65px}.field:focus{outline:2px solid #b0e6e1;border-color:#18a79b}.rowbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+    .error{color:#ab3d38;font-size:11px;margin-top:7px;min-height:15px}.output-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+    .lower{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:15px}.audit-list{max-height:235px;overflow:auto}.audit-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0f1;font-size:11px}
+    .audit-row time{color:var(--muted);font-size:10px;white-space:nowrap}.audit-row small{display:block;color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}.metric{padding:17px;background:#fff;border:1px solid var(--line);border-radius:12px}
+    .metric big{display:block;font-size:24px;font-weight:850;letter-spacing:-.7px}.metric small{font-size:10px;color:var(--muted);display:block;line-height:1.4}
+    .foot{padding-top:20px;border-top:1px solid var(--line);margin-top:22px;color:#5d7480;font-size:11px;line-height:1.7}
+    .foot a{color:#147d79;text-decoration:none;font-weight:800}.foot a:hover{text-decoration:underline}
+    .loading{opacity:.7}.tinybadge{font-weight:800;color:#14867b;background:#ddf4ee;border-radius:5px;padding:4px 7px;font-size:9px;white-space:nowrap}
+    @media(max-width:1150px){.main-grid{grid-template-columns:220px 1fr}.right{grid-column:2}.lower{grid-template-columns:1fr 1fr}}
+    @media(max-width:760px){.shell{padding:0 16px}.hero{padding:27px 0}.topline{padding-top:14px;padding-bottom:14px}.top-right{font-size:9px;letter-spacing:0}.guide,.main-grid,.lower,.metrics{grid-template-columns:1fr}.right{grid-column:auto}.guide button{min-height:74px}.amount{font-size:24px}h1{font-size:29px}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="shell topline">
+  <div class="brand"><span class="brand-icon">◆</span><span>Dispute <span style="color:#37d9d1">Lab</span></span></div>
+  <div class="top-right"><span><i class="live-dot"></i>LOCAL DEMO</span><span>USD · SYNTHETIC</span></div>
+</div></header>
+<section class="hero"><div class="shell">
+  <div class="eyebrow">Engineering case study / companion demonstration</div>
+  <h1>Context first. Evidence checked. Decisions explained.</h1>
+  <p class="lede">Walk through an ambiguous payment dispute, inspect reason-specific evidence, and see how deterministic guardrails support a human review decision. No real customers, LLM calls, or payment-provider submissions.</p>
+  <div class="chips"><span class="chip">SITUATION · AMBIGUOUS INTAKE</span><span class="chip">ACTION · EVIDENCE GATES</span><span class="chip">RESULT · AUDITABLE ROUTING</span></div>
+</div></section>
+<main class="shell workspace">
+  <div class="notice"><span style="font-size:17px">ⓘ</span><span><b>What this demonstrates:</b> The Visa-aligned presentation describes enterprise AI-agent orchestration. This local dashboard is a separate, deterministic Python simulation based on the public <b>opensyndicate/dispute-agent</b> rules engine. It does <b>not</b> run LangGraph, Java/gRPC services, an LLM, or Visa systems.</span></div>
+  <div class="section-top"><h2>Guided walkthrough</h2><small>Three steps show the main engineering decision</small></div>
+  <div class="guide">
+    <button id="guideDelivered" type="button" onclick="goTo('delivered')"><span class="num">01</span><span><strong>Strong evidence</strong><small>Open the $250 delivered-order claim, then run triage → contest review.</small></span></button>
+    <button id="guideFraud" type="button" onclick="goTo('fraud')"><span class="num">02</span><span><strong>Missing critical proof</strong><small>Open an unauthorized-charge claim with no evidence → accept recommendation.</small></span></button>
+    <button id="guideReceipt" type="button" onclick="prepareReceipt()"><span class="num">03</span><span><strong>Evidence update</strong><small>Insert a sample receipt, rerun, and explain why the recommendation stays unchanged.</small></span></button>
+  </div>
+  <div class="main-grid">
+    <section class="panel"><div class="panel-hd"><strong>Case scenarios</strong><span class="count" id="caseCount">10 cases</span></div><div id="caseList" aria-label="Select a synthetic dispute"></div></section>
+    <section class="panel"><div class="panel-hd"><strong>Case context & evidence</strong><span class="tinybadge">SYNTHETIC DATA</span></div><div class="panel-bd" id="caseDetail"><div class="result-empty">Loading cases…</div></div></section>
+    <section class="panel right"><div class="panel-hd"><strong>Decision & workflow trace</strong><span class="count" id="status">READY</span></div><div class="panel-bd">
+      <button class="btn full" id="runBtn" type="button" onclick="runTriage()">Run evidence triage <span aria-hidden="true">→</span></button>
+      <p class="output-note">Runs the upstream deterministic CaseEngine and a local simulated workflow trace. Does not call any LLM or financial network.</p>
+      <div id="result" style="margin-top:17px"><div class="result-empty">Choose a case and run triage to reveal the evidence score, critical gaps, recommended next step, and audit trail.</div></div>
+      <div class="subhead">Add missing evidence (synthetic)</div>
+      <select id="evidenceKind" class="field" aria-label="Evidence type"><option value="">Run triage to reveal missing requirements</option></select>
+      <textarea class="field" id="evidenceText" placeholder="Example: DEMO-RECEIPT-2026-001 (no real personal or card data)" maxlength="500" style="margin-top:7px"></textarea>
+      <div class="rowbtn"><button class="btn alt" type="button" onclick="insertReceipt()">Insert sample receipt</button><button class="btn bordered" type="button" id="addBtn" onclick="addEvidence()">Save evidence</button></div>
+      <div class="error" id="formError" role="status"></div>
+    </div></section>
+  </div>
+  <div class="metrics" aria-label="Local dashboard metrics">
+    <div class="metric"><small>Triage evaluations · this session</small><big id="mRuns">0</big><small>Local requests, not Visa volume</small></div>
+    <div class="metric"><small>Evidence updates · this session</small><big id="mEvidence">0</big><small>Saved to synthetic local cases</small></div>
+    <div class="metric"><small>Local in-process triage P95</small><big id="mP95">—</big><small>Measured here; not deck benchmark</small></div>
+    <div class="metric"><small>Gateway submissions</small><big id="mGateway">0</big><small>Intentionally disabled</small></div>
+  </div>
+  <div class="lower">
+    <section class="panel"><div class="panel-hd"><strong>Local audit trail</strong><span class="count">LAST 50</span></div><div class="panel-bd audit-list" id="auditList"><span class="muted">No events yet.</span></div></section>
+    <section class="panel"><div class="panel-hd"><strong>Reset and presentation notes</strong></div><div class="panel-bd">
+      <p class="detail" style="margin:0 0 13px"><b>What to say:</b> “Our Visa-aligned story uses controlled agent orchestration; this public demonstration isolates the deterministic evidence decision, recomputation, and auditability.”</p>
+      <button class="btn alt" type="button" id="resetBtn" onclick="resetDemo()">↻ Reset synthetic demo</button>
+      <p class="output-note" style="margin-top:12px">Reset restores the ten original USD cases and clears the local audit history. In the presentation, show the two scenarios above, the evidence update, then switch to the cited GitHub source.</p>
+    </div></section>
+  </div>
+  <footer class="foot">Source: <a href="https://github.com/opensyndicate/dispute-agent" target="_blank" rel="noopener noreferrer">opensyndicate/dispute-agent (MIT)</a> · Core scoring: <a href="https://github.com/opensyndicate/dispute-agent/blob/main/src/dispute_agent/caseengine.py" target="_blank" rel="noopener noreferrer">caseengine.py</a> · Reason-specific requirements: <a href="https://github.com/opensyndicate/dispute-agent/blob/main/src/dispute_agent/reasons.py" target="_blank" rel="noopener noreferrer">reasons.py</a> · Companion additions: this UI, <code>web_app.py</code>, USD sample adapter, audit and benchmark. Public repo is not employer source. Scores are evidence-completeness heuristics, not win probabilities.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const nice = text => String(text ?? '').replaceAll('_',' ').replace(/\b\w/g, v=>v.toUpperCase());
+const usd = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(cents||0)/100);
+let cases=[], selected=null, current=null, last=null, trace=[], busy=false;
+async function call(url, options){const res=await fetch(url,options);const data=await res.json();if(!res.ok)throw Error(typeof data.detail==='string'?data.detail:'Request failed');return data;}
+function setBusy(state){busy=state;$('runBtn').disabled=state;$('addBtn').disabled=state;$('resetBtn').disabled=state;}
+function caseId(frag){return cases.find(c=>c.id.endsWith(frag))?.id;}
+async function fetchCases(){cases=await call('/api/cases');$('caseCount').textContent=cases.length+' cases';renderCaseList();}
+function renderCaseList(){ $('caseList').innerHTML=cases.map(c=>`<button type="button" class="scenario ${c.id===selected?'active':''}" onclick="selectCase('${safe(c.id)}')"><strong>${safe(c.label)}</strong><small>${safe(c.detail)}</small><small style="margin-top:5px">${usd(c.amount)} · ${nice(c.reason)}</small>${c.category!=='OTHER'?`<span class="sc-tag">${safe(c.category)}</span>`:''}</button>`).join('');}
+function contextTile(name, value, ready){return `<div class="context"><span class="smallcap">${safe(name)}</span><b>${safe(value)}</b><span class="state ${ready?'':'warn'}">${ready?'AVAILABLE':'NOT ON FILE'}</span></div>`;}
+async function selectCase(id){selected=id;last=null;trace=[];current=await call('/api/cases/'+encodeURIComponent(id));renderCaseList();const c=current.case,t=c.transaction||{},ctx=current.context;
+ $('caseDetail').innerHTML=`<div class="hero-case"><div><span class="smallcap">CASE RECORD</span><div class="case-title">${safe(current.label)}</div><div class="mini">${safe(current.detail)}</div></div><div class="amount">${usd(c.amount)}</div></div>
+ <div class="data-grid"><div class="datum"><span class="smallcap">Reason category</span><b>${nice(c.reason_code)}</b></div><div class="datum"><span class="smallcap">Network reason code</span><b>${safe(c.network_reason_code||'N/A')}</b></div><div class="datum"><span class="smallcap">Dispute ID</span><b>${safe(c.id)}</b></div><div class="datum"><span class="smallcap">Payment reference</span><b>${safe(t.id||'N/A')}</b></div></div>
+ <div class="smallcap">Cardholder claim</div><div class="claim">“${safe(c.cardholder_claim||'No claim provided')}”</div>
+ <div class="subline"><span>Evidence on file</span><span class="count">${c.evidence.length} ITEMS</span></div>
+ ${c.evidence.length?c.evidence.map(e=>`<div class="evitem"><span class="tick">✓</span>${nice(e.kind)}</div>`).join(''):'<p class="kicker">No evidence supplied with this case.</p>'}
+ <div class="subline" style="margin-top:23px"><span>Synthetic context inputs</span><span class="count">LOCAL ONLY</span></div>
+ <div class="context-grid">${contextTile('Transaction',ctx.transaction.reference||'Missing',ctx.transaction.available)}${contextTile('Account',ctx.account.reference||'Missing',ctx.account.available)}${contextTile('Prior history',ctx.dispute_history.available?'Example record':'Not in sample',ctx.dispute_history.available)}${contextTile('Rule source','Public evidence map',ctx.policy.available)}</div>
+ <p class="output-note">Values are read from bundled sample data—not fetched from a bank, processor, Visa, or external services.</p>`;
+ $('result').innerHTML='<div class="result-empty">Ready. Click <b>Run evidence triage</b> to inspect the decision and workflow stages.</div>';
+ $('evidenceKind').innerHTML='<option value="">Run triage to reveal missing requirements</option>';
+ $('evidenceText').value='';$('formError').textContent='';$('status').textContent='READY';}
+function renderResult(result, elapsed){const r=result, score=Math.min(100,Math.max(0,Math.round(Number(r.score)*100)));const fight=r.recommendation==='fight';const gaps=r.gaps||[];
+ $('status').textContent='EVALUATED';
+ $('result').innerHTML=`<div class="result-top"><b style="font-size:15px">${fight?'Contest for human review':'Accept / analyst review'}</b><span class="decision-pill ${fight?'':'danger'}">${fight?'EVIDENCE READY':'EVIDENCE INSUFFICIENT'}</span></div>
+ <div class="score-shell"><div><div class="score-val">${score}%</div><div class="score-note">Evidence coverage</div></div><div><b style="font-size:12px">Weighted requirements</b><div class="bar"><div style="width:${score}%"></div></div><p class="output-note">Score ≠ win probability. Upstream rule: ≥55% and no missing critical evidence.</p></div></div>
+ <div class="subhead">Missing evidence (${gaps.length})</div>${gaps.length?gaps.map(g=>`<div class="gapitem ${g.critical?'critical':''}"><b>${nice(g.kind)} · ${Math.round(Number(g.weight||0)*100)}% weight</b> ${g.critical?'<span class="criticalTag">CRITICAL</span>':''}<small>${safe(g.description)}</small>${g.how_to_obtain?`<small><b>Possible next step:</b> ${safe(g.how_to_obtain)}</small>`:''}</div>`).join(''):'<p class="detail">All mapped evidence requirements are present.</p>'}
+ <div class="subhead">Strongest factual finding</div><p class="detail">${safe(r.argument)}</p>
+ <details style="margin-top:11px"><summary style="font-weight:800;font-size:11px;cursor:pointer">View template draft (optional)</summary><p class="detail" style="white-space:pre-line">${safe(r.narrative)}</p></details>
+ <div class="subhead">Simulated workflow trace</div><p class="output-note" style="margin:0 0 6px">Sequence below is a deterministic illustration of the PPT stages, not a LangGraph run.</p>
+ ${trace.map(x=>`<div class="trace-item"><span class="trace-num">${safe(x.step)}</span><div><b>${safe(x.title)}</b><small>${safe(x.detail)}</small><small><i>${safe(x.source)}</i></small></div></div>`).join('')}
+ <p class="output-note">This local evaluation took ${Number(elapsed).toFixed(3)} ms. No gateway action was performed.</p>`;
+ $('evidenceKind').innerHTML=gaps.length?gaps.map(g=>`<option value="${safe(g.kind)}">${nice(g.kind)}${g.critical?' · critical':''}</option>`).join(''):'<option value="">No gaps to fill</option>';
+}
+async function runTriage(){if(!selected||busy)return;setBusy(true);$('runBtn').textContent='Evaluating…';try{const d=await call('/api/cases/'+encodeURIComponent(selected)+'/triage',{method:'POST'});last=d.result;trace=d.trace||[];renderResult(d.result,d.elapsed_ms);await refreshActivity();}catch(err){$('result').innerHTML=`<p class="error">${safe(err.message)}</p>`;}finally{setBusy(false);$('runBtn').innerHTML='Run evidence triage <span aria-hidden="true">→</span>';}}
+function insertReceipt(){if(!$('evidenceKind').options.length)return;const option=Array.from($('evidenceKind').options).find(x=>x.value==='receipt');if(option){$('evidenceKind').value='receipt';$('evidenceText').value='DEMO-RECEIPT-2026-001: synthetic checkout confirmation; not proof of customer authorization.';$('formError').textContent='';}else{$('formError').textContent='Receipt is not a missing requirement for this case. Choose another gap.';}}
+async function addEvidence(){if(!selected||busy)return;const kind=$('evidenceKind').value,content=$('evidenceText').value.trim();$('formError').textContent='';if(!kind||content.length<3){$('formError').textContent='Select a missing evidence type and enter example evidence.';return;}setBusy(true);try{await call('/api/cases/'+encodeURIComponent(selected)+'/evidence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,content})});await fetchCases();await selectCase(selected);await refreshActivity();$('result').innerHTML='<div class="result-empty">Evidence saved. <b>Run evidence triage again</b> to compare the score and recommendation.</div>';}catch(err){$('formError').textContent=err.message;}finally{setBusy(false);}}
+async function goTo(name){const id=caseId(name==='delivered'?'pnr_delivered':'fraud_empty');if(!id)return;await selectCase(id);await runTriage();}
+async function prepareReceipt(){const id=caseId('fraud_empty');if(!id)return;if(selected!==id)await selectCase(id);if(!last)await runTriage();insertReceipt();$('evidenceText').focus();}
+async function refreshActivity(){const [m,rows]=await Promise.all([call('/api/metrics'),call('/api/audit')]);$('mRuns').textContent=m.triage_runs;$('mEvidence').textContent=m.evidence_events;$('mP95').textContent=m.p95_ms==null?'—':Number(m.p95_ms).toFixed(3)+' ms';$('mGateway').textContent=m.gateway_submissions;
+ $('auditList').innerHTML=rows.length?rows.map(x=>`<div class="audit-row"><div><b>${nice(x.event)}</b><small>${safe(x.case_id)}</small></div><time>${safe(x.time.slice(11,19))} UTC</time></div>`).join(''):'<span class="muted">No events yet. Triage a dispute to generate an audit entry.</span>';}
+async function resetDemo(){if(busy)return;setBusy(true);try{await call('/api/reset',{method:'POST'});await fetchCases();await selectCase(caseId('pnr_delivered'));await refreshActivity();}catch(err){alert('Reset failed: '+err.message);}finally{setBusy(false);}}
+(async function boot(){try{await fetchCases();await selectCase(caseId('pnr_delivered'));await refreshActivity();}catch(err){$('caseDetail').innerHTML=`<div class="result-empty">Could not load dashboard: ${safe(err.message)}. Confirm Uvicorn is running.</div>`;}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "id": "du_1MtJUT2eZvKYlo2CNaw2HvEv",
+  "object": "dispute",
+  "amount": 1999,
+  "currency": "usd",
+  "charge": "ch_1AZtxr2eZvKYlo2CJDX8whov",
+  "created": 1680651737,
+  "reason": "fraudulent",
+  "status": "needs_response",
+  "is_charge_refundable": true,
+  "livemode": false,
+  "metadata": {
+    "order_id": "ord_demo_1",
+    "is_digital": "1"
+  },
+  "payment_intent": "pi_1AZtxr2eZvKYlo2C",
+  "payment_method_details": {
+    "card": {
+      "network": "visa",
+      "network_reason_code": "10.4"
+    }
+  },
+  "evidence": {
+    "access_activity_log": "login 2023-04-04T18:02:00Z from 198.51.100.20",
+    "billing_address": "1 Market St, San Francisco, CA",
+    "customer_communication": "customer emailed order confirmation thanks",
+    "customer_email_address": "ada@example.com",
+    "customer_name": "Ada Lovelace",
+    "customer_purchase_ip": "198.51.100.20",
+    "product_description": "Pro monthly",
+    "receipt": "inv_1001",
+    "uncategorized_text": null,
+    "shipping_documentation": null
+  },
+  "evidence_details": {
+    "due_by": 1682294399,
+    "has_evidence": true,
+    "past_due": false,
+    "submission_count": 0
+  }
+}
+

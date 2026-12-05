@@ -1,0 +1,45 @@
+{
+  "id": "disp_AHfqOvkldwsbqt",
+  "entity": "dispute",
+  "payment_id": "pay_EsyWjHrfzb59eR",
+  "amount": 10000,
+  "currency": "INR",
+  "amount_deducted": 0,
+  "reason_code": "product_not_received",
+  "reason_description": "Merchandise or services not received",
+  "respond_by": 1590604200,
+  "status": "open",
+  "phase": "chargeback",
+  "created_at": 1590059211,
+  "notes": {
+    "order_id": "order_demo",
+    "email": "ada@example.com",
+    "name": "Ada Lovelace",
+    "description": "USB cable"
+  },
+  "evidence": {
+    "amount": 10000,
+    "summary": "goods delivered",
+    "shipping_proof": [
+      "doc_EFtmUsbwpXwBH9",
+      "doc_EFtmUsbwpXwBH8"
+    ],
+    "billing_proof": ["doc_EFtmUsbwpXwBG9"],
+    "cancellation_proof": null,
+    "customer_communication": ["doc_EFtmUsbwpXwBH1"],
+    "proof_of_service": null,
+    "explanation_letter": null,
+    "refund_confirmation": null,
+    "access_activity_log": null,
+    "refund_cancellation_policy": null,
+    "term_and_conditions": ["doc_terms_1"],
+    "others": [
+      {
+        "type": "receipt_signed_by_customer",
+        "document_ids": ["doc_EFtmUsbwpXwBH7"]
+      }
+    ],
+    "submitted_at": null
+  }
+}
+

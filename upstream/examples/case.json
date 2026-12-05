@@ -1,0 +1,54 @@
+{
+  "id": "disp_generic_keyboard",
+  "reason_code": "product_not_received",
+  "network_reason_code": "13.1",
+  "network": "visa",
+  "amount": 249900,
+  "currency": "INR",
+  "status": "needs_response",
+  "gateway": "generic",
+  "due_by": "2026-09-04T00:00:00+00:00",
+  "created_at": "2026-08-21T10:00:00+00:00",
+  "cardholder_claim": "Package never arrived",
+  "transaction": {
+    "id": "pay_keyboard",
+    "amount": 249900,
+    "currency": "INR",
+    "occurred_at": "2026-08-01T09:15:00+00:00",
+    "payment_method": "card",
+    "customer_id": "cus_ada",
+    "customer_email": "ada@example.com",
+    "customer_name": "Ada Lovelace",
+    "order_id": "ord_2044",
+    "product_description": "Mechanical keyboard",
+    "is_digital": false,
+    "is_subscription": false
+  },
+  "evidence": [
+    {
+      "kind": "shipping_documentation",
+      "content": "BlueDart POD signed at gate 12, 2026-08-03"
+    },
+    {
+      "kind": "shipping_tracking_number",
+      "content": "BD123456789IN"
+    },
+    {
+      "kind": "shipping_address",
+      "content": "12 Baker Street, Mumbai 400001"
+    },
+    {
+      "kind": "shipping_date",
+      "content": "2026-08-02"
+    },
+    {
+      "kind": "receipt",
+      "content": "INV-2044 mechanical keyboard"
+    },
+    {
+      "kind": "customer_communication",
+      "content": "customer asked where is my order on 2026-08-02"
+    }
+  ]
+}
+
